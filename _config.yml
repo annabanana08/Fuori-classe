@@ -21,4 +21,4 @@ timezone: Europe/Rome
 exclude:
   - GUIDA-REDAZIONE.md
   - README.md
-  baseurl: /Fuori-classe
+baseurl: /Fuori-classe
