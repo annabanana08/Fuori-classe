@@ -1,0 +1,23 @@
+# Impostazioni del sito Fuori Classe
+title: Fuori Classe
+description: "Lo spazio digitale degli studenti dell'ITES «F. M. Genco» di Altamura: giornale online, podcast, manga, debate e progetti."
+lang: it
+
+# Indirizzo degli articoli: /penna-e-pixel/2026/12/20/titolo-articolo/
+permalink: /penna-e-pixel/:year/:month/:day/:title/
+
+# Tutti gli articoli usano il modello "articolo"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: articolo
+
+markdown: kramdown
+timezone: Europe/Rome
+
+# File da non pubblicare
+exclude:
+  - GUIDA-REDAZIONE.md
+  - README.md

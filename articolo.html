@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article style="padding: 56px 5% 80px">
+    <div style="max-width: 760px; margin: 0 auto">
+      <a href="{{ '/penna-e-pixel/' | relative_url }}" style="font-weight: 800; font-size: 17px">← Penna &amp; Pixel</a>
+      {% if page.categoria %}<div style="margin-top: 28px"><span style="background: #6B2D5C; color: #FDFBF7; font-weight: 800; font-size: 15px; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px; text-transform: uppercase">{{ page.categoria }}</span></div>{% endif %}
+      <h1 style="margin: 18px 0 14px; font-family: 'Fraunces', serif; font-weight: 800; font-size: 52px; line-height: 1.08">{{ page.title }}</h1>
+      {% if page.sommario %}<p style="margin: 0 0 16px; font-family: 'Fraunces', serif; font-style: italic; font-size: 24px; line-height: 1.4">{{ page.sommario }}</p>{% endif %}
+      <p style="margin: 0 0 28px; font-size: 16px; font-weight: 700">{{ page.date | date: "%d/%m/%Y" }}{% if page.autore %} · {{ page.autore }}{% endif %}</p>
+      {% if page.immagine %}<img src="{{ page.immagine | relative_url }}" alt="{{ page.didascalia | default: '' }}" style="display: block; width: 100%; border-radius: 20px; margin-bottom: 8px">{% if page.didascalia %}<p style="margin: 0 0 28px; font-size: 15px">{{ page.didascalia }}</p>{% endif %}{% endif %}
+      <div class="testo-articolo">
+        {{ content }}
+      </div>
+    </div>
+  </article>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.sommario | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&amp;family=Nunito:wght@400;600;700;800&amp;family=Bricolage+Grotesque:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDFBF7}
+a{color:#1F3A68}a:hover{color:#16294a}
+</style>
+<link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
+</head>
+<body>
+<div style="font-family: 'Nunito', sans-serif; color: #1F3A68; background: #FDFBF7; min-height: 100vh">
+
+<header style="background: #1F3A68; padding: 0 5%">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0">
+      <a href="{{ '/' | relative_url }}" style="text-decoration: none; display: flex; align-items: center; gap: 16px">
+        <span style="background: #FDFBF7; border-radius: 12px; padding: 6px 10px; display: flex; align-items: center"><img src="{{ '/img/logo-ites-genco.png' | relative_url }}" alt="Logo ITES «F. M. Genco» Altamura" style="height: 62px; width: auto; display: block"></span>
+        <span aria-label="Fuori Classe" style="display: inline-flex; flex-direction: column; color: #F2C230; line-height: 0.92; padding: 6px 0"><span aria-hidden="true" style="display: inline-flex; align-items: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 84px; letter-spacing: -0.02em">FU<span style="display: inline-flex; align-items: center; justify-content: center; width: 62px; height: 62px; margin: 0 5px; border: 12px solid #85CED1; border-radius: 50%; box-sizing: border-box; position: relative; transform: translateY(-22px)"></span>RI</span><span aria-hidden="true" style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; font-size: 46px; letter-spacing: 0.2em; color: #85CED1; margin-top: 8px; padding-left: 3px">CLASSE</span></span>
+      </a>
+      <nav aria-label="Sezioni" style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 700; font-size: 20px">
+        <a href="{{ '/penna-e-pixel/' | relative_url }}" style="color: #FDFBF7; text-decoration: none; padding: 10px 0">Penna &amp; Pixel</a>
+        <a href="#" style="color: #FDFBF7; text-decoration: none; padding: 10px 0">Fuori Onda</a>
+        <a href="#" style="color: #FDFBF7; text-decoration: none; padding: 10px 0">Fuori Tavola</a>
+        <a href="#" style="color: #FDFBF7; text-decoration: none; padding: 10px 0">Fuori Discussione</a>
+        <a href="#" style="color: #FDFBF7; text-decoration: none; padding: 10px 0">Fuori Programma</a>
+      </nav>
+    </div>
+  </header>
+
+{{ content }}
+
+<footer style="background: #1F3A68; color: #FDFBF7; padding: 48px 5%">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Fraunces', serif; font-weight: 800; font-size: 28px">Fuori <span style="color: #F2C230">Classe</span></span>
+        <span style="font-size: 19px">ITES «F. M. Genco» · Altamura</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: 0.1em">
+        <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #F2C230"></span>con Gigi Digy di RADIO GENCO
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
