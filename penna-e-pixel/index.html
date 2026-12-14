@@ -1,0 +1,52 @@
+---
+layout: default
+title: Penna & Pixel
+sommario: Il giornale online degli studenti dell'ITES «F. M. Genco» di Altamura.
+---
+<section style="background: #85CED1; padding: 56px 5%">
+    <div style="max-width: 1240px; margin: 0 auto">
+      <div style="font-weight: 800; font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px">Il giornale di Fuori Classe</div>
+      <h1 style="margin: 0 0 12px; font-family: 'Fraunces', serif; font-weight: 800; font-size: 72px; line-height: 1">Penna &amp; <span style="font-style: italic; color: #FDFBF7; background: #6B2D5C; padding: 0 12px; border-radius: 10px">Pixel</span></h1>
+      <p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 640px">La scuola, la città e il mondo raccontati dalla redazione dell'ITES «F. M. Genco».</p>
+    </div>
+  </section>
+
+  <section style="background: #F2EDE2; padding: 48px 5% 72px">
+    <div style="max-width: 1240px; margin: 0 auto">
+      {% assign categorie = site.posts | map: "categoria" | compact | uniq | sort %}
+      {% if categorie.size > 0 %}
+      <div class="filtri" role="group" aria-label="Filtra per categoria">
+        <button type="button" class="filtro attivo" data-filtro="tutti">Tutti</button>
+        {% for c in categorie %}<button type="button" class="filtro" data-filtro="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="griglia-articoli">
+        {% for post in site.posts %}
+        {% assign cat = post.categoria | default: "Penna & Pixel" %}
+        <a class="card-articolo" href="{{ post.url | relative_url }}" data-categoria="{{ cat | slugify }}">
+          {% if post.immagine %}<img src="{{ post.immagine | relative_url }}" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">{% else %}<div aria-hidden="true" style="width: 100%; aspect-ratio: 16 / 9; background: #85CED1; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; font-size: 30px; color: #1F3A68">Penna &amp; Pixel</div>{% endif %}
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px">
+            <span style="align-self: flex-start; background: #6B2D5C; color: #FDFBF7; font-weight: 800; font-size: 15px; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px; text-transform: uppercase">{{ cat }}</span>
+            <h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 28px; line-height: 1.2; color: #1F3A68">{{ post.title }}</h3>
+            {% if post.sommario %}<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #1F3A68">{{ post.sommario }}</p>{% endif %}
+            <p style="margin: 4px 0 0; font-size: 15px; color: #1F3A68">{{ post.date | date: "%d/%m/%Y" }}{% if post.autore %} · {{ post.autore }}{% endif %}</p>
+          </div>
+        </a>
+        {% else %}
+        <p style="font-size: 19px">Presto qui i primi articoli della redazione.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+<script>
+  document.querySelectorAll('.filtro').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filtro');
+      document.querySelectorAll('.filtro').forEach(function (x) { x.classList.toggle('attivo', x === b); });
+      document.querySelectorAll('.card-articolo').forEach(function (c) {
+        c.style.display = (f === 'tutti' || c.getAttribute('data-categoria') === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
